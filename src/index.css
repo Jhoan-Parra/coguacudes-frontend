@@ -30,6 +30,11 @@ a{color:inherit;}
 h1,h2,h3,h4,.section-title,.eyebrow,.logo-text strong{font-family:var(--font-display);}
 
 header{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(31,95,63,.15);}
+/* El header queda fijo arriba (sticky) tapando los primeros ~90px de
+   cualquier salto a un ancla (#actividades, #evento-6, etc.): sin este
+   margen, el título y el botón de compartir del evento al que se llega por
+   un link compartido quedan escondidos detrás del header. */
+section[id], .evento-card{scroll-margin-top:100px;}
 nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;}
 .logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--verde-selva);}
 .logo-mark{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--verde-claro),var(--verde-selva));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;font-weight:800;flex-shrink:0;}

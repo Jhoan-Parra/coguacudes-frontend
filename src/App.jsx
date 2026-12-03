@@ -28,6 +28,21 @@ export default function App() {
       .finally(() => setCargando(false));
   }, []);
 
+  // Si alguien entra desde un link compartido de un evento puntual
+  // (#evento-6), el navegador intenta saltar ahí apenas carga la página,
+  // pero en ese momento esa tarjeta todavía no existe (se está mostrando
+  // "Cargando..." mientras se piden los datos a la API), así que el salto
+  // no pasa nada y se queda arriba. Por eso se repite a mano una vez que
+  // los eventos ya están pintados en la página.
+  useEffect(() => {
+    if (cargando || eventos.length === 0) return;
+    const hash = window.location.hash;
+    if (!hash.startsWith("#evento-")) return;
+    const el = document.getElementById(hash.slice(1));
+    if (!el) return;
+    requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }, [cargando, eventos]);
+
   // Una foto representativa (al azar) de cada uno de los eventos más
   // recientes con fotos, para que el carrusel de arriba se vaya actualizando
   // solo a medida que se suban eventos nuevos, sin tener que elegir las fotos
