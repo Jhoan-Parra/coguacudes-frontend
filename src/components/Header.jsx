@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logo from "../assets/logo-coguacudes.jpg";
 
 const LINKS = [
   { href: "#inicio", label: "Inicio" },
@@ -15,7 +16,7 @@ export default function Header() {
     <header>
       <nav className="wrap">
         <div className="logo">
-          <span className="logo-mark">CG</span> COGUACUDES
+          <img src={logo} alt="COGUACUDES" className="logo-img" />
         </div>
         <button className="nav-toggle" onClick={() => setOpen(!open)} aria-label="Abrir menú">☰</button>
         <ul className={open ? "open" : ""}>

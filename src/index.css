@@ -24,6 +24,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);backdro
 nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;color:var(--verde-selva);font-size:1.1rem;}
 .logo-mark{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--verde-claro),var(--verde-selva));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;font-weight:800;flex-shrink:0;}
+.logo-img{height:48px;width:auto;display:block;flex-shrink:0;}
 nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;}
 nav a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--texto);cursor:pointer;}
 nav a:hover{color:var(--verde-selva);}
