@@ -63,7 +63,24 @@ nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2
 }
 .hero-niebla{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,rgba(15,25,18,0) 0%,rgba(15,25,18,.55) 70%,rgba(15,25,18,.85) 100%);pointer-events:none;z-index:2;}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,40,25,.25),rgba(15,25,18,.85));z-index:2;}
-.hero-inner{position:relative;z-index:3;padding:60px 20px 46px;max-width:780px;}
+/* El panel detrás del texto (fondo verde oscuro translúcido + leve
+   desenfoque) existe para que el título/descripción/botones sigan
+   leyéndose bien sin importar qué tan clara sea la foto de fondo de ese
+   momento del carrusel — la imagen se sigue viendo a través, solo que
+   detrás de las letras queda más oscura. El margen izquierdo deja espacio
+   fijo para que la flecha "anterior" del carrusel nunca quede encima del
+   texto. */
+.hero-inner{
+  position:relative;z-index:3;box-sizing:border-box;
+  margin:60px 20px 46px 100px;
+  max-width:760px;
+  padding:26px 32px;
+  background:rgba(15,25,18,.52);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  border-radius:20px;
+  box-shadow:0 14px 34px rgba(0,0,0,.3);
+}
 .hero-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;background:var(--crema);color:var(--verde-selva);border:none;width:42px;height:42px;border-radius:50%;font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);display:flex;align-items:center;justify-content:center;}
 .hero-nav.prev{left:16px;}
 .hero-nav.next{right:16px;}
@@ -76,6 +93,8 @@ nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2
      sección misma, y las flechas (centradas al 50% del alto) terminan
      superpuestas al texto. Se ocultan y se deja la navegación por puntos. */
   .hero-nav{display:none;}
+  /* Sin flechas visibles en este ancho, no hace falta reservarles espacio. */
+  .hero-inner{margin-left:20px;padding:20px 22px;}
 }
 .hero-footer-row{position:absolute;left:20px;right:20px;bottom:18px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
 .hero-caption{display:flex;flex-direction:column;gap:2px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 14px;backdrop-filter:blur(4px);}
