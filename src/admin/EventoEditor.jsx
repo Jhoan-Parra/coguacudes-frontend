@@ -3,6 +3,7 @@ import {
   adminBorrarFoto, adminEditarEvento, adminSubirFotos, adminSubirVideo, mediaUrl,
 } from "../api";
 import ArchivoInput from "./ArchivoInput";
+import { formatearFechaEs } from "../fechas";
 
 const CAMPOS_VIDEO = [
   { tipo: "destacado", campo: "video_destacado", etiqueta: "Video destacado (resumen corto)" },
@@ -12,7 +13,7 @@ const CAMPOS_VIDEO = [
 
 export default function EventoEditor({ evento, onCambio, onCerrar }) {
   const [form, setForm] = useState({
-    titulo: evento.titulo, fecha: evento.fecha, descripcion: evento.descripcion,
+    titulo: evento.titulo, fecha_valor: evento.fecha_valor || "", descripcion: evento.descripcion,
   });
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState(null);
@@ -86,8 +87,19 @@ export default function EventoEditor({ evento, onCambio, onCerrar }) {
           <input value={form.titulo} onChange={(e) => setForm({ ...form, titulo: e.target.value })} required />
         </div>
         <div>
-          <label>Fecha (texto libre, ej. "15 de noviembre de 2026")</label>
-          <input value={form.fecha} onChange={(e) => setForm({ ...form, fecha: e.target.value })} />
+          <label htmlFor={`fecha-${evento.id}`}>Fecha</label>
+          <input
+            id={`fecha-${evento.id}`}
+            type="date"
+            value={form.fecha_valor}
+            onChange={(e) => setForm({ ...form, fecha_valor: e.target.value })}
+            required
+          />
+          {form.fecha_valor && (
+            <small style={{ display: "block", marginTop: 4, color: "var(--texto-suave)" }}>
+              Se mostrará como: "{formatearFechaEs(form.fecha_valor)}"
+            </small>
+          )}
         </div>
         <div>
           <label>Descripción</label>
