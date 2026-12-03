@@ -23,16 +23,30 @@ function useEnVista() {
   return [ref, visible];
 }
 
-// Estilo 1: grid clásico con aparición en cascada al hacer scroll.
-function GaleriaGrid({ fotos, titulo, onFotoClick }) {
+// Estilo 1: mosaico tipo "bento" — algunas fotos más grandes que otras,
+// con aparición en cascada y una lupa de ampliar al pasar el mouse.
+function GaleriaMosaico({ fotos, titulo, onFotoClick }) {
   const [ref, visible] = useEnVista();
   return (
-    <div className={`galeria-grid reveal${visible ? " in-view" : ""}`} ref={ref}>
-      {fotos.map((foto, i) => (
-        <figure key={foto.id} style={{ "--i": Math.min(i, 10) }} onClick={() => onFotoClick(mediaUrl(foto.url))}>
-          <img loading="lazy" src={mediaUrl(foto.miniatura_url)} alt={foto.descripcion || titulo} />
-        </figure>
-      ))}
+    <div className={`galeria-mosaico reveal${visible ? " in-view" : ""}`} ref={ref}>
+      {fotos.map((foto, i) => {
+        const grande = i % 5 === 0;
+        return (
+          <figure
+            key={foto.id}
+            className={`gm-item${grande ? " gm-grande" : ""}`}
+            style={{ "--i": Math.min(i, 10) }}
+            onClick={() => onFotoClick(mediaUrl(foto.url))}
+          >
+            <img
+              loading="lazy"
+              src={mediaUrl(grande ? foto.url : foto.miniatura_url)}
+              alt={foto.descripcion || titulo}
+            />
+            <span className="gm-lupa" />
+          </figure>
+        );
+      })}
     </div>
   );
 }
@@ -149,7 +163,32 @@ function GaleriaStack({ fotos, titulo, onFotoClick }) {
   );
 }
 
-const ESTILOS = [GaleriaGrid, GaleriaCarrusel, GaleriaStack];
+// Estilo 4: cinta de polaroids desplazable, inclinadas como fotos recién
+// reveladas — se enderezan y levantan un poco al pasar el mouse.
+function GaleriaPolaroids({ fotos, titulo, onFotoClick }) {
+  const [ref, visible] = useEnVista();
+  const ANGULOS = [-5, 4, -3, 6, -6, 3, -4, 5, -3.5, 4.5];
+
+  return (
+    <div className={`galeria-polaroids reveal${visible ? " in-view" : ""}`} ref={ref}>
+      <div className="gp-cinta">
+        {fotos.map((foto, i) => (
+          <figure
+            key={foto.id}
+            className="gp-foto"
+            style={{ "--angulo": `${ANGULOS[i % ANGULOS.length]}deg` }}
+            onClick={() => onFotoClick(mediaUrl(foto.url))}
+          >
+            <img loading="lazy" src={mediaUrl(foto.miniatura_url)} alt={foto.descripcion || titulo} />
+          </figure>
+        ))}
+      </div>
+      {fotos.length > 1 && <span className="gp-ayuda">← Desliza para ver más →</span>}
+    </div>
+  );
+}
+
+const ESTILOS = [GaleriaMosaico, GaleriaCarrusel, GaleriaStack, GaleriaPolaroids];
 
 export default function Actividades({ eventos, onFotoClick }) {
   return (
