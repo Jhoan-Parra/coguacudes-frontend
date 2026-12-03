@@ -248,22 +248,38 @@ section{padding:64px 0;position:relative;}
 
 footer{padding:26px 0;text-align:center;font-size:.85rem;color:var(--texto-suave);}
 
-.lightbox{position:fixed;inset:0;background:rgba(10,15,10,.92);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;animation:lightboxIn 220ms var(--ease-out);}
-.lightbox img{max-width:min(92vw,1100px);max-height:88vh;border-radius:10px;animation:lightboxImgIn 260ms var(--ease-out);}
+.lightbox{position:fixed;inset:0;background:rgba(10,15,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:100;padding:20px;animation:lightboxIn 220ms var(--ease-out);}
 .lightbox .close{position:absolute;top:18px;right:24px;color:#fff;font-size:2rem;cursor:pointer;line-height:1;background:none;border:none;transition:transform 160ms var(--ease-out), opacity 160ms var(--ease-out);z-index:5;}
 .lightbox .close:active{transform:scale(0.9);}
-/* .hero-nav se oculta en pantallas angostas (ver arriba), pero dentro del
-   lightbox las flechas son la única forma de pasar fotos ahí, así que se
-   mantienen visibles siempre, sin importar el ancho de pantalla. */
-.lightbox .lightbox-nav{display:flex;z-index:4;}
-.lightbox-contador{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#fff;font-size:.85rem;font-weight:600;background:rgba(0,0,0,.35);padding:5px 12px;border-radius:999px;z-index:4;}
+
+/* Fila con la foto en el centro y una flecha a cada lado, separadas de la
+   foto por un espacio (gap), en vez de flechas sueltas pegadas a los bordes
+   de la pantalla. */
+.lightbox-contenido{display:flex;align-items:center;justify-content:center;gap:24px;max-width:100%;}
+.lightbox-contenido img{max-width:min(86vw,1100px);max-height:80vh;min-width:0;flex-shrink:1;border-radius:10px;animation:lightboxImgIn 260ms var(--ease-out);display:block;}
+
+.lightbox-nav{
+  flex:0 0 auto;
+  width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--crema);color:var(--verde-selva);
+  font-size:1.5rem;line-height:1;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 22px rgba(0,0,0,.4);
+  transition:transform 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.lightbox-nav:active{transform:scale(0.92);}
+
+.lightbox-contador{color:#fff;font-size:.85rem;font-weight:600;background:rgba(0,0,0,.35);padding:5px 12px;border-radius:999px;}
 
 @media (hover:hover) and (pointer:fine){
   .lightbox .close:hover{transform:scale(1.1);opacity:.8;}
+  .lightbox-nav:hover{background:var(--dorado);color:#2b1d05;box-shadow:0 10px 26px rgba(0,0,0,.45);transform:scale(1.07);}
 }
 
 @media (max-width:640px){
-  .lightbox .lightbox-nav{width:36px;height:36px;font-size:1.2rem;}
+  .lightbox-contenido{gap:10px;}
+  .lightbox-nav{width:36px;height:36px;font-size:1.2rem;}
+  .lightbox-contenido img{max-width:min(78vw,1100px);}
 }
 
 @keyframes lightboxIn{from{opacity:0;}to{opacity:1;}}

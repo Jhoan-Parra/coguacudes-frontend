@@ -33,27 +33,24 @@ export default function Lightbox({ fotos, indice, onNavegar, onClose }) {
     <div className="lightbox" onClick={onClose}>
       <button className="close" onClick={onClose} aria-label="Cerrar">&times;</button>
 
-      {total > 1 && (
-        <button
-          className="hero-nav prev lightbox-nav"
-          onClick={(e) => { e.stopPropagation(); anterior(); }}
-          aria-label="Foto anterior"
-        >
-          ‹
-        </button>
-      )}
+      {/* Las flechas van al lado de la foto, con espacio de por medio, en vez
+          de pegadas a los bordes de la pantalla. Por eso van junto a la
+          imagen dentro de esta fila, no sueltas en el fondo del visor. */}
+      <div className="lightbox-contenido" onClick={(e) => e.stopPropagation()}>
+        {total > 1 && (
+          <button className="lightbox-nav prev" onClick={anterior} aria-label="Foto anterior">
+            ‹
+          </button>
+        )}
 
-      <img src={fotos[indice]} alt="" onClick={(e) => e.stopPropagation()} />
+        <img src={fotos[indice]} alt="" />
 
-      {total > 1 && (
-        <button
-          className="hero-nav next lightbox-nav"
-          onClick={(e) => { e.stopPropagation(); siguiente(); }}
-          aria-label="Foto siguiente"
-        >
-          ›
-        </button>
-      )}
+        {total > 1 && (
+          <button className="lightbox-nav next" onClick={siguiente} aria-label="Foto siguiente">
+            ›
+          </button>
+        )}
+      </div>
 
       {total > 1 && (
         <div className="lightbox-contador" onClick={(e) => e.stopPropagation()}>
