@@ -1,4 +1,36 @@
+import { useEffect, useRef, useState } from "react";
 import { mediaUrl } from "../api";
+
+function GaleriaEventoFotos({ fotos, titulo, onFotoClick }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || visible) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.15, rootMargin: "-40px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [visible]);
+
+  return (
+    <div className={`galeria-grid reveal${visible ? " in-view" : ""}`} ref={ref}>
+      {fotos.map((foto, i) => (
+        <figure key={foto.id} style={{ "--i": Math.min(i, 10) }} onClick={() => onFotoClick(mediaUrl(foto.url))}>
+          <img loading="lazy" src={mediaUrl(foto.miniatura_url)} alt={foto.descripcion || titulo} />
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export default function Actividades({ eventos, onFotoClick }) {
   return (
@@ -20,13 +52,7 @@ export default function Actividades({ eventos, onFotoClick }) {
               {ev.descripcion && <p>{ev.descripcion}</p>}
             </div>
 
-            <div className="galeria-grid">
-              {ev.fotos.map((foto) => (
-                <figure key={foto.id} onClick={() => onFotoClick(mediaUrl(foto.url))}>
-                  <img loading="lazy" src={mediaUrl(foto.miniatura_url)} alt={foto.descripcion || ev.titulo} />
-                </figure>
-              ))}
-            </div>
+            <GaleriaEventoFotos fotos={ev.fotos} titulo={ev.titulo} onFotoClick={onFotoClick} />
 
             {(ev.video_destacado || ev.video_secundario) && (
               <div className="videos">
