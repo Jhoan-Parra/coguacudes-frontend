@@ -27,6 +27,7 @@ function useEnVista() {
 // con aparición en cascada y una lupa de ampliar al pasar el mouse.
 function GaleriaMosaico({ fotos, titulo, onFotoClick }) {
   const [ref, visible] = useEnVista();
+  const urls = fotos.map((f) => mediaUrl(f.url));
   return (
     <div className={`galeria-mosaico reveal${visible ? " in-view" : ""}`} ref={ref}>
       {fotos.map((foto, i) => {
@@ -36,7 +37,7 @@ function GaleriaMosaico({ fotos, titulo, onFotoClick }) {
             key={foto.id}
             className={`gm-item${grande ? " gm-grande" : ""}`}
             style={{ "--i": Math.min(i, 10) }}
-            onClick={() => onFotoClick(mediaUrl(foto.url))}
+            onClick={() => onFotoClick(urls, i)}
           >
             <img
               loading="lazy"
@@ -56,6 +57,7 @@ function GaleriaCarrusel({ fotos, titulo, onFotoClick }) {
   const [ref, visible] = useEnVista();
   const [idx, setIdx] = useState(0);
   const total = fotos.length;
+  const urls = fotos.map((f) => mediaUrl(f.url));
   const ir = (i) => setIdx(((i % total) + total) % total);
 
   return (
@@ -86,7 +88,7 @@ function GaleriaCarrusel({ fotos, titulo, onFotoClick }) {
                 pointerEvents: lejos ? "none" : undefined,
                 zIndex: offset === 0 ? 2 : 1,
               }}
-              onClick={() => (offset === 0 ? onFotoClick(mediaUrl(foto.url)) : ir(i))}
+              onClick={() => (offset === 0 ? onFotoClick(urls, i) : ir(i))}
             />
           );
         })}
@@ -105,6 +107,7 @@ function GaleriaCarrusel({ fotos, titulo, onFotoClick }) {
 // Estilo 3: pila de fotos — al presionar, la de encima "vuela" y aparece la siguiente.
 function GaleriaStack({ fotos, titulo, onFotoClick }) {
   const [ref, visible] = useEnVista();
+  const urls = fotos.map((f) => mediaUrl(f.url));
   const [orden, setOrden] = useState(() => fotos.map((_, i) => i));
   const [volando, setVolando] = useState(null); // { dir } mientras la tarjeta de arriba sale
 
@@ -152,7 +155,7 @@ function GaleriaStack({ fotos, titulo, onFotoClick }) {
       <div className="gs-ayuda">
         <button
           className="gs-ver"
-          onClick={() => onFotoClick(mediaUrl(fotos[orden[0]].url))}
+          onClick={() => onFotoClick(urls, orden[0])}
           aria-label="Ver foto completa"
         >
           Ver completa ↗
@@ -168,6 +171,7 @@ function GaleriaStack({ fotos, titulo, onFotoClick }) {
 function GaleriaPolaroids({ fotos, titulo, onFotoClick }) {
   const [ref, visible] = useEnVista();
   const ANGULOS = [-5, 4, -3, 6, -6, 3, -4, 5, -3.5, 4.5];
+  const urls = fotos.map((f) => mediaUrl(f.url));
 
   return (
     <div className={`galeria-polaroids reveal${visible ? " in-view" : ""}`} ref={ref}>
@@ -177,7 +181,7 @@ function GaleriaPolaroids({ fotos, titulo, onFotoClick }) {
             key={foto.id}
             className="gp-foto"
             style={{ "--angulo": `${ANGULOS[i % ANGULOS.length]}deg` }}
-            onClick={() => onFotoClick(mediaUrl(foto.url))}
+            onClick={() => onFotoClick(urls, i)}
           >
             <img loading="lazy" src={mediaUrl(foto.miniatura_url)} alt={foto.descripcion || titulo} />
           </figure>

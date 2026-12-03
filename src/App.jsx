@@ -13,7 +13,10 @@ export default function App() {
   const [eventos, setEventos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
-  const [lightboxSrc, setLightboxSrc] = useState(null);
+  // { fotos: string[], indice: number } | null — fotos son TODAS las del
+  // evento que se abrió, no solo la que se tocó, para poder seguir pasando
+  // fotos desde el visor de imagen completa sin cerrarlo.
+  const [lightbox, setLightbox] = useState(null);
 
   useEffect(() => {
     Promise.all([getEntidad(), getEventos()])
@@ -61,14 +64,19 @@ export default function App() {
       <Hero fotos={fotosHero} />
       <QuienesSomos entidad={entidad} />
       <Poblacion />
-      <Actividades eventos={eventos} onFotoClick={setLightboxSrc} />
+      <Actividades eventos={eventos} onFotoClick={(fotos, indice) => setLightbox({ fotos, indice })} />
       <Contacto entidad={entidad} />
       <footer>
         <div className="wrap">
           {entidad?.nombre} ({entidad?.siglas}) · Sitio desarrollado como trabajo social universitario · {new Date().getFullYear()}
         </div>
       </footer>
-      <Lightbox src={lightboxSrc} onClose={() => setLightboxSrc(null)} />
+      <Lightbox
+        fotos={lightbox?.fotos}
+        indice={lightbox?.indice}
+        onNavegar={(i) => setLightbox((lb) => (lb ? { ...lb, indice: i } : lb))}
+        onClose={() => setLightbox(null)}
+      />
     </>
   );
 }

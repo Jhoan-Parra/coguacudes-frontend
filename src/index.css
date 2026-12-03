@@ -250,11 +250,20 @@ footer{padding:26px 0;text-align:center;font-size:.85rem;color:var(--texto-suave
 
 .lightbox{position:fixed;inset:0;background:rgba(10,15,10,.92);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;animation:lightboxIn 220ms var(--ease-out);}
 .lightbox img{max-width:min(92vw,1100px);max-height:88vh;border-radius:10px;animation:lightboxImgIn 260ms var(--ease-out);}
-.lightbox .close{position:absolute;top:18px;right:24px;color:#fff;font-size:2rem;cursor:pointer;line-height:1;background:none;border:none;transition:transform 160ms var(--ease-out), opacity 160ms var(--ease-out);}
+.lightbox .close{position:absolute;top:18px;right:24px;color:#fff;font-size:2rem;cursor:pointer;line-height:1;background:none;border:none;transition:transform 160ms var(--ease-out), opacity 160ms var(--ease-out);z-index:5;}
 .lightbox .close:active{transform:scale(0.9);}
+/* .hero-nav se oculta en pantallas angostas (ver arriba), pero dentro del
+   lightbox las flechas son la única forma de pasar fotos ahí, así que se
+   mantienen visibles siempre, sin importar el ancho de pantalla. */
+.lightbox .lightbox-nav{display:flex;z-index:4;}
+.lightbox-contador{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#fff;font-size:.85rem;font-weight:600;background:rgba(0,0,0,.35);padding:5px 12px;border-radius:999px;z-index:4;}
 
 @media (hover:hover) and (pointer:fine){
   .lightbox .close:hover{transform:scale(1.1);opacity:.8;}
+}
+
+@media (max-width:640px){
+  .lightbox .lightbox-nav{width:36px;height:36px;font-size:1.2rem;}
 }
 
 @keyframes lightboxIn{from{opacity:0;}to{opacity:1;}}
