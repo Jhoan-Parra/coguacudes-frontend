@@ -95,6 +95,42 @@ footer{padding:26px 0;text-align:center;font-size:.85rem;color:var(--texto-suave
 
 .estado{padding:60px 0;text-align:center;color:var(--texto-suave);}
 
+/* ---- Panel de administración ---- */
+.admin-shell{min-height:100vh;background:var(--crema);}
+.admin-topbar{background:var(--verde-selva);color:#fff;padding:16px 0;}
+.admin-topbar .wrap{display:flex;align-items:center;justify-content:space-between;}
+.admin-topbar h1{font-size:1.1rem;margin:0;}
+.admin-topbar button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:20px;padding:8px 16px;font-family:inherit;cursor:pointer;font-size:.85rem;}
+.admin-login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--verde-selva);}
+.admin-login form{background:#fff;border-radius:16px;padding:36px 32px;width:320px;}
+.admin-login h2{margin:0 0 18px;color:var(--verde-selva);}
+.admin-content{padding:30px 0 60px;}
+.admin-tabs{display:flex;gap:10px;margin-bottom:24px;}
+.admin-tabs button{background:#fff;border:1px solid rgba(31,95,63,.2);border-radius:20px;padding:8px 18px;font-family:inherit;cursor:pointer;font-weight:600;color:var(--texto-suave);}
+.admin-tabs button.activo{background:var(--verde-selva);color:#fff;border-color:var(--verde-selva);}
+.admin-card{background:#fff;border-radius:14px;padding:18px 20px;border:1px solid rgba(31,95,63,.12);margin-bottom:16px;}
+.admin-card.borrador{opacity:.65;border-style:dashed;}
+.admin-card h3{margin:0 0 6px;color:var(--verde-selva);}
+.admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.admin-badge{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:12px;text-transform:uppercase;letter-spacing:.4px;}
+.admin-badge.pub{background:#e3f2e6;color:var(--verde-selva);}
+.admin-badge.borrador{background:#f2e6c9;color:#6b4e00;}
+.admin-btn-row{display:flex;gap:8px;flex-wrap:wrap;}
+.admin-btn{border:1px solid rgba(31,95,63,.25);background:#fff;border-radius:18px;padding:6px 14px;font-family:inherit;font-size:.82rem;cursor:pointer;color:var(--verde-selva);font-weight:600;}
+.admin-btn.peligro{color:#b3261e;border-color:rgba(179,38,30,.3);}
+.admin-btn.primario{background:var(--verde-selva);color:#fff;}
+.admin-form-grid{display:grid;gap:14px;max-width:640px;}
+.admin-form-grid label{font-size:.85rem;font-weight:700;color:var(--verde-selva);}
+.admin-form-grid input,.admin-form-grid textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #ccc;font-family:inherit;font-size:.95rem;}
+.admin-form-grid textarea{min-height:90px;resize:vertical;}
+.admin-fotos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px;}
+.admin-fotos-grid figure{margin:0;position:relative;}
+.admin-fotos-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;}
+.admin-fotos-grid button{position:absolute;top:4px;right:4px;background:rgba(179,38,30,.9);color:#fff;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;line-height:1;}
+.admin-msg{border-left:4px solid var(--verde-claro);}
+.admin-msg.no-leido{border-left-color:var(--dorado);}
+.admin-error{color:#b3261e;font-size:.85rem;margin:6px 0 0;}
+
 @media (max-width:860px){
   .grid-2{grid-template-columns:1fr;}
   .poblacion{grid-template-columns:repeat(2,1fr);}

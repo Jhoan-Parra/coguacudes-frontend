@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getEntidad, getEventos } from "./api";
+import { getEntidad, getEventos, mediaUrl } from "./api";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import QuienesSomos from "./components/QuienesSomos";
@@ -25,7 +25,7 @@ export default function App() {
       .finally(() => setCargando(false));
   }, []);
 
-  const primeraFoto = eventos[0]?.fotos?.[0]?.imagen;
+  const primeraFoto = mediaUrl(eventos[0]?.fotos?.[0]?.url);
 
   if (cargando) {
     return <div className="estado">Cargando información de COGUACUDES...</div>;

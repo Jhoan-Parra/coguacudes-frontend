@@ -1,3 +1,5 @@
+import { mediaUrl } from "../api";
+
 export default function Actividades({ eventos, onFotoClick }) {
   return (
     <section className="quienes" id="actividades">
@@ -20,8 +22,8 @@ export default function Actividades({ eventos, onFotoClick }) {
 
             <div className="galeria-grid">
               {ev.fotos.map((foto) => (
-                <figure key={foto.id} onClick={() => onFotoClick(foto.imagen)}>
-                  <img loading="lazy" src={foto.imagen} alt={foto.descripcion || ev.titulo} />
+                <figure key={foto.id} onClick={() => onFotoClick(mediaUrl(foto.url))}>
+                  <img loading="lazy" src={mediaUrl(foto.miniatura_url)} alt={foto.descripcion || ev.titulo} />
                 </figure>
               ))}
             </div>
@@ -31,12 +33,12 @@ export default function Actividades({ eventos, onFotoClick }) {
                 {ev.video_destacado && (
                   <div className="video-card">
                     <video controls preload="metadata">
-                      <source src={ev.video_destacado} type="video/mp4" />
+                      <source src={mediaUrl(ev.video_destacado)} type="video/mp4" />
                     </video>
                     <div className="vc-body">
                       <h4>Momento destacado</h4>
                       {ev.video_completo && (
-                        <a className="download" href={ev.video_completo} download>
+                        <a className="download" href={mediaUrl(ev.video_completo)} download>
                           Descargar video completo
                         </a>
                       )}
@@ -46,7 +48,7 @@ export default function Actividades({ eventos, onFotoClick }) {
                 {ev.video_secundario && (
                   <div className="video-card">
                     <video controls preload="metadata">
-                      <source src={ev.video_secundario} type="video/mp4" />
+                      <source src={mediaUrl(ev.video_secundario)} type="video/mp4" />
                     </video>
                     <div className="vc-body"><h4>Más de la actividad</h4></div>
                   </div>
