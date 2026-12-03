@@ -179,3 +179,30 @@ export async function adminMarcarMensaje(id, leido) {
     })
   );
 }
+
+// -------- Admin: respaldo --------
+
+// Descarga un archivo .json con toda la información del panel (entidad,
+// eventos y mensajes de contacto), como copia de seguridad.
+export async function adminDescargarRespaldo() {
+  const res = await fetch(`${API_URL}/api/admin/respaldo`, { headers: authHeaders() });
+  if (res.status === 401) {
+    logout();
+    throw new Error("Tu sesión expiró, inicia sesión de nuevo.");
+  }
+  if (!res.ok) throw new Error("No se pudo generar el respaldo.");
+
+  const blob = await res.blob();
+  const encabezado = res.headers.get("Content-Disposition") || "";
+  const coincidencia = encabezado.match(/filename="?([^"]+)"?/);
+  const nombreArchivo = coincidencia ? coincidencia[1] : "respaldo_coguacudes.json";
+
+  const url = URL.createObjectURL(blob);
+  const enlace = document.createElement("a");
+  enlace.href = url;
+  enlace.download = nombreArchivo;
+  document.body.appendChild(enlace);
+  enlace.click();
+  enlace.remove();
+  URL.revokeObjectURL(url);
+}

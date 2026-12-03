@@ -2,6 +2,51 @@ import { useEffect, useRef, useState } from "react";
 import { mediaUrl } from "../api";
 import Enredadera from "./Enredadera";
 
+const URL_SITIO = "https://coguacudes-frontend.vercel.app";
+
+function IconoCompartir() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="15"
+      height="15"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="18" cy="5" r="3" />
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="18" cy="19" r="3" />
+      <line x1="8.59" y1="10.51" x2="15.42" y2="6.49" />
+      <line x1="8.59" y1="13.49" x2="15.42" y2="17.51" />
+    </svg>
+  );
+}
+
+// Comparte un evento puntual: usa el panel nativo para compartir del
+// celular/navegador si está disponible (ahí la persona elige WhatsApp,
+// Facebook, lo que sea); si no existe (la mayoría de navegadores de
+// escritorio), abre WhatsApp directamente con el mensaje ya armado.
+async function compartirEvento(ev) {
+  const url = `${URL_SITIO}/#evento-${ev.id}`;
+  const texto = [ev.titulo, ev.fecha, ev.descripcion].filter(Boolean).join("\n");
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: ev.titulo, text: texto, url });
+    } catch {
+      // La persona cerró el panel de compartir sin elegir nada: no hay nada que hacer.
+    }
+    return;
+  }
+
+  const mensaje = `${texto}\n${url}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(mensaje)}`, "_blank", "noopener,noreferrer");
+}
+
 function useEnVista() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -227,9 +272,14 @@ export default function Actividades({ eventos, onFotoClick }) {
         {eventos.map((ev, i) => {
           const Galeria = ESTILOS[i % ESTILOS.length];
           return (
-            <article className="evento-card" key={ev.id}>
+            <article className="evento-card" id={`evento-${ev.id}`} key={ev.id}>
               <div className="evento-head">
-                {ev.fecha && <div className="evento-fecha">{ev.fecha}</div>}
+                <div className="evento-head-top">
+                  {ev.fecha && <div className="evento-fecha">{ev.fecha}</div>}
+                  <button className="evento-compartir" onClick={() => compartirEvento(ev)}>
+                    <IconoCompartir /> Compartir
+                  </button>
+                </div>
                 <h3>{ev.titulo}</h3>
                 {ev.descripcion && <p>{ev.descripcion}</p>}
               </div>

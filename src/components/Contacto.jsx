@@ -17,6 +17,50 @@ function formatearCelular(celular) {
   return `+57 ${celular.slice(0, 3)} ${celular.slice(3)}`;
 }
 
+function IconoFacebook() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <circle cx="12" cy="12" r="12" fill="#1877F2" />
+      <path
+        d="M13.4 8.4h1.4V6.1h-1.7c-1.7 0-2.7 1-2.7 2.7v1.4H8.9v2.3h1.5V18h2.3v-5.5h1.6l.3-2.3h-1.9V9c0-.4.1-.6.7-.6z"
+        fill="#fff"
+      />
+    </svg>
+  );
+}
+
+function IconoInstagram() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <defs>
+        <linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#fdc468" />
+          <stop offset="45%" stopColor="#e1306c" />
+          <stop offset="100%" stopColor="#833ab4" />
+        </linearGradient>
+      </defs>
+      <rect width="24" height="24" rx="6" fill="url(#ig-grad)" />
+      <rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="#fff" strokeWidth="1.6" />
+      <circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" strokeWidth="1.6" />
+      <circle cx="16.1" cy="7.9" r="0.9" fill="#fff" />
+    </svg>
+  );
+}
+
+function IconoLinkedIn() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <rect width="24" height="24" rx="4" fill="#0A66C2" />
+      <rect x="5" y="9.5" width="2.6" height="9" fill="#fff" />
+      <circle cx="6.3" cy="6" r="1.6" fill="#fff" />
+      <path
+        d="M10.2 9.5h2.5v1.3c.6-.9 1.6-1.5 3-1.5 2.3 0 3.6 1.5 3.6 4.1v5.1h-2.6v-4.6c0-1.3-.5-2.1-1.6-2.1-1 0-1.7.7-1.9 1.4-.1.2-.1.5-.1.8v4.5h-2.6V9.5z"
+        fill="#fff"
+      />
+    </svg>
+  );
+}
+
 export default function Contacto({ entidad }) {
   const [form, setForm] = useState({ nombre: "", correo: "", mensaje: "" });
   const [estado, setEstado] = useState(null); // null | "enviando" | "ok" | "error"
@@ -72,6 +116,29 @@ export default function Contacto({ entidad }) {
               {entidad?.ubicacion}
             </a>
           </div>
+        </div>
+
+        <div className="redes-sociales">
+          <span>Síguenos:</span>
+          <a href="https://www.facebook.com/Corgcudes1" target="_blank" rel="noopener noreferrer" aria-label="Facebook de COGUACUDES">
+            <IconoFacebook />
+          </a>
+          <a
+            href="https://www.instagram.com/corporacionguaviareculturadepo"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram de COGUACUDES"
+          >
+            <IconoInstagram />
+          </a>
+          <a
+            href="https://www.linkedin.com/company/corporacion-guaviare-cultura-deporte-y-sociedad/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn de COGUACUDES"
+          >
+            <IconoLinkedIn />
+          </a>
         </div>
 
         <form className="contact-form" onSubmit={onSubmit}>
