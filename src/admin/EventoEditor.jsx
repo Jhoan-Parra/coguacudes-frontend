@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   adminBorrarFoto, adminEditarEvento, adminSubirFotos, adminSubirVideo, mediaUrl,
 } from "../api";
+import ArchivoInput from "./ArchivoInput";
 
 const CAMPOS_VIDEO = [
   { tipo: "destacado", campo: "video_destacado", etiqueta: "Video destacado (resumen corto)" },
@@ -109,7 +110,16 @@ export default function EventoEditor({ evento, onCambio, onCerrar }) {
             </figure>
           ))}
         </div>
-        <input type="file" accept="image/*" multiple onChange={alCambiarFotos} style={{ marginTop: 10 }} disabled={subiendo} />
+        <ArchivoInput
+          id={`fotos-${evento.id}`}
+          accept="image/*"
+          multiple
+          onChange={alCambiarFotos}
+          disabled={subiendo}
+          etiqueta="Subir fotos"
+          ayuda="Elige una o varias imágenes (JPG o PNG)"
+          cargandoTexto="Subiendo fotos..."
+        />
       </div>
 
       <div style={{ marginTop: 22 }}>
@@ -121,7 +131,15 @@ export default function EventoEditor({ evento, onCambio, onCerrar }) {
             {evento[campo] && (
               <video src={mediaUrl(evento[campo])} controls style={{ maxWidth: 260, display: "block", marginBottom: 6, borderRadius: 8 }} />
             )}
-            <input type="file" accept="video/*" onChange={(e) => subirVideo(tipo, e)} disabled={subiendo} />
+            <ArchivoInput
+              id={`video-${tipo}-${evento.id}`}
+              accept="video/*"
+              onChange={(e) => subirVideo(tipo, e)}
+              disabled={subiendo}
+              etiqueta={evento[campo] ? "Reemplazar video" : "Subir video"}
+              ayuda="Formato MP4 recomendado"
+              cargandoTexto="Subiendo video..."
+            />
           </div>
         ))}
       </div>

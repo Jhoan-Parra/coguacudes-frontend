@@ -39,8 +39,13 @@ export function getToken() {
   return localStorage.getItem(TOKEN_KEY);
 }
 
+// Misma llave que usa src/main.jsx para recordar, solo durante esta pestaña,
+// que ya se entró al panel con la clave secreta del link.
+export const LLAVE_SESION_PANEL = "coguacudes_acceso_panel";
+
 export function logout() {
   localStorage.removeItem(TOKEN_KEY);
+  sessionStorage.removeItem(LLAVE_SESION_PANEL);
 }
 
 export async function login(username, password) {

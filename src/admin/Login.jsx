@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { login } from "../api";
+import logo from "../assets/logo-coguacudes.jpg";
+import Enredadera from "../components/Enredadera";
 
 export default function Login({ onEntrar }) {
   const [username, setUsername] = useState("");
@@ -23,8 +25,13 @@ export default function Login({ onEntrar }) {
 
   return (
     <div className="admin-login">
+      <Enredadera lado="left" color="#e8a13c" alto={640} factor={0.04} />
+      <Enredadera lado="right" color="#2fb673" alto={640} factor={-0.04} />
       <form onSubmit={onSubmit}>
-        <h2>Panel COGUACUDES</h2>
+        <div className="admin-login-brand">
+          <img src={logo} alt="COGUACUDES" className="admin-login-logo" />
+          <h2>Panel COGUACUDES</h2>
+        </div>
         <div className="admin-form-grid">
           <div>
             <label htmlFor="u">Usuario</label>

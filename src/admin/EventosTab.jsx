@@ -56,7 +56,13 @@ export default function EventosTab() {
     }
   };
 
-  if (cargando) return <p>Cargando eventos...</p>;
+  // Solo mostramos la pantalla de "Cargando..." en la carga inicial. Si ya
+  // había eventos en pantalla (por ejemplo, se está editando uno y se sube
+  // una foto, lo que dispara un refresco en segundo plano), seguimos
+  // mostrando el contenido actual para no desmontar el editor: eso era lo
+  // que hacía que el título/fecha/descripción que se estaban escribiendo
+  // (y aún no se habían guardado) parecieran "desaparecer".
+  if (cargando && eventos.length === 0) return <p>Cargando eventos...</p>;
 
   const editando = eventos.find((e) => e.id === editandoId);
 

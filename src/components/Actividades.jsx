@@ -191,10 +191,27 @@ function GaleriaPolaroids({ fotos, titulo, onFotoClick }) {
 const ESTILOS = [GaleriaMosaico, GaleriaCarrusel, GaleriaStack, GaleriaPolaroids];
 
 export default function Actividades({ eventos, onFotoClick }) {
+  const wrapRef = useRef(null);
+  const [altoSeccion, setAltoSeccion] = useState(560);
+
+  // La enredadera decorativa debe cubrir toda la sección, sin importar
+  // cuántos eventos haya (esto crece con cada evento nuevo que se publique).
+  // Medimos el alto real del contenido y se lo pasamos a <Enredadera>, en vez
+  // de usar un valor fijo que solo alcanzaba para el primer evento.
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const medir = () => setAltoSeccion(el.scrollHeight);
+    medir();
+    const obs = new ResizeObserver(medir);
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [eventos]);
+
   return (
     <section className="quienes" id="actividades">
-      <div className="wrap">
-        <Enredadera lado="left" color="#e8a13c" alto={560} factor={0.05} />
+      <div className="wrap" ref={wrapRef}>
+        <Enredadera lado="left" color="#e8a13c" alto={altoSeccion} factor={0.05} />
         <h2 className="section-title">Actividades</h2>
         <p className="section-sub">
           Registro fotográfico y audiovisual de nuestras actividades culturales y de danza inclusiva.
