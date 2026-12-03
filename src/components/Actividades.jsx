@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { mediaUrl } from "../api";
+import Enredadera from "./Enredadera";
 
-function GaleriaEventoFotos({ fotos, titulo, onFotoClick }) {
+function useEnVista() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
-
   useEffect(() => {
     const el = ref.current;
     if (!el || visible) return;
@@ -20,7 +20,12 @@ function GaleriaEventoFotos({ fotos, titulo, onFotoClick }) {
     obs.observe(el);
     return () => obs.disconnect();
   }, [visible]);
+  return [ref, visible];
+}
 
+// Estilo 1: grid clásico con aparición en cascada al hacer scroll.
+function GaleriaGrid({ fotos, titulo, onFotoClick }) {
+  const [ref, visible] = useEnVista();
   return (
     <div className={`galeria-grid reveal${visible ? " in-view" : ""}`} ref={ref}>
       {fotos.map((foto, i) => (
@@ -32,10 +37,125 @@ function GaleriaEventoFotos({ fotos, titulo, onFotoClick }) {
   );
 }
 
+// Estilo 2: carrusel deslizante, una foto a la vez.
+function GaleriaCarrusel({ fotos, titulo, onFotoClick }) {
+  const [ref, visible] = useEnVista();
+  const [idx, setIdx] = useState(0);
+  const total = fotos.length;
+  const ir = (i) => setIdx(((i % total) + total) % total);
+
+  return (
+    <div className={`galeria-carrusel reveal${visible ? " in-view" : ""}`} ref={ref}>
+      <div className="gc-marco">
+        {total > 1 && (
+          <>
+            <button className="gc-nav prev" onClick={() => ir(idx - 1)} aria-label="Anterior">‹</button>
+            <button className="gc-nav next" onClick={() => ir(idx + 1)} aria-label="Siguiente">›</button>
+          </>
+        )}
+        {fotos.map((foto, i) => {
+          let offset = i - idx;
+          if (offset > total / 2) offset -= total;
+          if (offset < -total / 2) offset += total;
+          const lejos = Math.abs(offset) > 1;
+          const clamp = Math.max(-1, Math.min(1, offset));
+          return (
+            <img
+              key={foto.id}
+              loading="lazy"
+              src={mediaUrl(foto.miniatura_url)}
+              alt={foto.descripcion || titulo}
+              className={`gc-foto${offset === 0 ? " activa" : ""}`}
+              style={{
+                transform: `translateX(${clamp * 104}%) scale(${1 - Math.abs(clamp) * 0.14})`,
+                opacity: lejos ? 0 : offset === 0 ? 1 : 0.5,
+                pointerEvents: lejos ? "none" : undefined,
+                zIndex: offset === 0 ? 2 : 1,
+              }}
+              onClick={() => (offset === 0 ? onFotoClick(mediaUrl(foto.url)) : ir(i))}
+            />
+          );
+        })}
+      </div>
+      {total > 1 && (
+        <div className="gc-dots">
+          {fotos.map((_, i) => (
+            <button key={i} className={`gc-dot${i === idx ? " activo" : ""}`} onClick={() => ir(i)} aria-label={`Foto ${i + 1}`} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Estilo 3: pila de fotos — al presionar, la de encima "vuela" y aparece la siguiente.
+function GaleriaStack({ fotos, titulo, onFotoClick }) {
+  const [ref, visible] = useEnVista();
+  const [orden, setOrden] = useState(() => fotos.map((_, i) => i));
+  const [volando, setVolando] = useState(null); // { dir } mientras la tarjeta de arriba sale
+
+  const ANGULOS = [-6, 4, -3, 5, -4, 3];
+
+  const siguiente = () => {
+    if (volando) return;
+    const dir = Math.random() > 0.5 ? 1 : -1;
+    setVolando({ dir });
+    setTimeout(() => {
+      setOrden((o) => [...o.slice(1), o[0]]);
+      setVolando(null);
+    }, 420);
+  };
+
+  const visibles = orden.slice(0, 4);
+
+  return (
+    <div className={`galeria-stack reveal${visible ? " in-view" : ""}`} ref={ref}>
+      <div className="gs-pila">
+        {visibles
+          .map((fotoIdx, pos) => ({ fotoIdx, pos }))
+          .reverse()
+          .map(({ fotoIdx, pos }) => {
+            const foto = fotos[fotoIdx];
+            const esTopa = pos === 0;
+            const angulo = ANGULOS[pos % ANGULOS.length];
+            const saliendo = esTopa && volando;
+            return (
+              <figure
+                key={fotoIdx}
+                className={`gs-carta${esTopa ? " top" : ""}${saliendo ? " sale" : ""}`}
+                style={{
+                  "--angulo": `${angulo}deg`,
+                  "--pos": pos,
+                  "--dir": saliendo ? volando.dir : 0,
+                }}
+                onClick={esTopa ? siguiente : undefined}
+              >
+                <img loading="lazy" src={mediaUrl(foto.miniatura_url)} alt={foto.descripcion || titulo} />
+              </figure>
+            );
+          })}
+      </div>
+      <div className="gs-ayuda">
+        <button
+          className="gs-ver"
+          onClick={() => onFotoClick(mediaUrl(fotos[orden[0]].url))}
+          aria-label="Ver foto completa"
+        >
+          Ver completa ↗
+        </button>
+        <span>Toca la foto para pasar a la siguiente</span>
+      </div>
+    </div>
+  );
+}
+
+const ESTILOS = [GaleriaGrid, GaleriaCarrusel, GaleriaStack];
+
 export default function Actividades({ eventos, onFotoClick }) {
   return (
     <section className="quienes" id="actividades">
       <div className="wrap">
+        <Enredadera lado="left" color="#e8a13c" alto={560} factor={0.05} />
         <h2 className="section-title">Actividades</h2>
         <p className="section-sub">
           Registro fotográfico y audiovisual de nuestras actividades culturales y de danza inclusiva.
@@ -44,45 +164,48 @@ export default function Actividades({ eventos, onFotoClick }) {
 
         {eventos.length === 0 && <p className="section-sub">Aún no hay actividades publicadas.</p>}
 
-        {eventos.map((ev) => (
-          <article className="evento-card" key={ev.id}>
-            <div className="evento-head">
-              {ev.fecha && <div className="evento-fecha">{ev.fecha}</div>}
-              <h3>{ev.titulo}</h3>
-              {ev.descripcion && <p>{ev.descripcion}</p>}
-            </div>
-
-            <GaleriaEventoFotos fotos={ev.fotos} titulo={ev.titulo} onFotoClick={onFotoClick} />
-
-            {(ev.video_destacado || ev.video_secundario) && (
-              <div className="videos">
-                {ev.video_destacado && (
-                  <div className="video-card">
-                    <video controls preload="metadata">
-                      <source src={mediaUrl(ev.video_destacado)} type="video/mp4" />
-                    </video>
-                    <div className="vc-body">
-                      <h4>Momento destacado</h4>
-                      {ev.video_completo && (
-                        <a className="download" href={mediaUrl(ev.video_completo)} download>
-                          Descargar video completo
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                )}
-                {ev.video_secundario && (
-                  <div className="video-card">
-                    <video controls preload="metadata">
-                      <source src={mediaUrl(ev.video_secundario)} type="video/mp4" />
-                    </video>
-                    <div className="vc-body"><h4>Más de la actividad</h4></div>
-                  </div>
-                )}
+        {eventos.map((ev, i) => {
+          const Galeria = ESTILOS[i % ESTILOS.length];
+          return (
+            <article className="evento-card" key={ev.id}>
+              <div className="evento-head">
+                {ev.fecha && <div className="evento-fecha">{ev.fecha}</div>}
+                <h3>{ev.titulo}</h3>
+                {ev.descripcion && <p>{ev.descripcion}</p>}
               </div>
-            )}
-          </article>
-        ))}
+
+              <Galeria fotos={ev.fotos} titulo={ev.titulo} onFotoClick={onFotoClick} />
+
+              {(ev.video_destacado || ev.video_secundario) && (
+                <div className="videos">
+                  {ev.video_destacado && (
+                    <div className="video-card">
+                      <video controls preload="metadata">
+                        <source src={mediaUrl(ev.video_destacado)} type="video/mp4" />
+                      </video>
+                      <div className="vc-body">
+                        <h4>Momento destacado</h4>
+                        {ev.video_completo && (
+                          <a className="download" href={mediaUrl(ev.video_completo)} download>
+                            Descargar video completo
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                  {ev.video_secundario && (
+                    <div className="video-card">
+                      <video controls preload="metadata">
+                        <source src={mediaUrl(ev.video_secundario)} type="video/mp4" />
+                      </video>
+                      <div className="vc-body"><h4>Más de la actividad</h4></div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

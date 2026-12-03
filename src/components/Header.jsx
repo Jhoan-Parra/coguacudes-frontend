@@ -9,15 +9,19 @@ const LINKS = [
   { href: "#contacto", label: "Contacto" },
 ];
 
-export default function Header() {
+export default function Header({ entidad }) {
   const [open, setOpen] = useState(false);
 
   return (
     <header>
       <nav className="wrap">
-        <div className="logo">
+        <a className="logo" href="#inicio">
           <img src={logo} alt="COGUACUDES" className="logo-img" />
-        </div>
+          <span className="logo-text">
+            <strong>{entidad?.siglas || "COGUACUDES"}</strong>
+            <small>{entidad?.nombre || "Corporación Guaviare Cultura Deporte y Sociedad"}</small>
+          </span>
+        </a>
         <button className="nav-toggle" onClick={() => setOpen(!open)} aria-label="Abrir menú">☰</button>
         <ul className={open ? "open" : ""}>
           {LINKS.map((l) => (

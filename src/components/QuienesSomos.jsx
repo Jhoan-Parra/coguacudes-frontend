@@ -1,8 +1,11 @@
+import Enredadera from "./Enredadera";
+
 export default function QuienesSomos({ entidad }) {
   if (!entidad) return null;
   return (
     <section className="quienes" id="quienes-somos">
       <div className="wrap">
+        <Enredadera lado="left" color="#2fb673" alto={520} factor={0.06} />
         <h2 className="section-title">Quiénes somos</h2>
         <p className="section-sub">
           Una entidad sin ánimo de lucro de San José del Guaviare, dedicada a la formación cultural,

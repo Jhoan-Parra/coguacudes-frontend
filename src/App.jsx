@@ -25,7 +25,9 @@ export default function App() {
       .finally(() => setCargando(false));
   }, []);
 
-  const primeraFoto = mediaUrl(eventos[0]?.fotos?.[0]?.url);
+  const fotosHero = eventos
+    .flatMap((ev) => ev.fotos.slice(0, 2).map((f) => ({ url: mediaUrl(f.url), titulo: ev.titulo, fecha: ev.fecha })))
+    .slice(0, 6);
 
   if (cargando) {
     return <div className="estado">Cargando información de COGUACUDES...</div>;
@@ -41,8 +43,8 @@ export default function App() {
 
   return (
     <>
-      <Header />
-      <Hero fotoFondo={primeraFoto} />
+      <Header entidad={entidad} />
+      <Hero fotos={fotosHero} />
       <QuienesSomos entidad={entidad} />
       <Poblacion />
       <Actividades eventos={eventos} onFotoClick={setLightboxSrc} />
