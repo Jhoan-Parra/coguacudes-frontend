@@ -25,8 +25,24 @@ export default function Login({ onEntrar }) {
 
   return (
     <div className="admin-login">
-      <Enredadera lado="left" color="#e8a13c" alto={640} factor={0.04} />
-      <Enredadera lado="right" color="#2fb673" alto={640} factor={-0.04} />
+      <Enredadera
+        lado="left"
+        color="#e8a13c"
+        alto={640}
+        factor={0.04}
+        grosor={4.5}
+        opacidadLinea={0.9}
+        opacidadHoja={0.95}
+      />
+      <Enredadera
+        lado="right"
+        color="#2fb673"
+        alto={640}
+        factor={-0.04}
+        grosor={4.5}
+        opacidadLinea={0.9}
+        opacidadHoja={0.95}
+      />
       <form onSubmit={onSubmit}>
         <div className="admin-login-brand">
           <img src={logo} alt="COGUACUDES" className="admin-login-logo" />

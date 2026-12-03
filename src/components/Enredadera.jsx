@@ -10,7 +10,15 @@ import { useParalaje } from "../hooks/useParalaje";
 // final en lugar de detenerse a mitad de camino.
 const ONDA_PX = 220;
 
-export default function Enredadera({ lado = "left", color = "#2fb673", alto = 480, factor = 0.07 }) {
+export default function Enredadera({
+  lado = "left",
+  color = "#2fb673",
+  alto = 480,
+  factor = 0.07,
+  grosor = 3.5,
+  opacidadLinea = 0.5,
+  opacidadHoja = 0.6,
+}) {
   const ref = useParalaje(factor);
 
   const ondas = Math.max(2, Math.round(alto / ONDA_PX));
@@ -34,7 +42,7 @@ export default function Enredadera({ lado = "left", color = "#2fb673", alto = 48
   return (
     <div ref={ref} className={`enredadera ${lado}`} aria-hidden="true" style={{ height: alto }}>
       <svg className="enredadera-svg" width="90" height={alto} viewBox={`0 0 110 ${alto}`} preserveAspectRatio="none">
-        <path d={d} fill="none" stroke={color} strokeWidth="3.5" strokeLinecap="round" opacity="0.5" />
+        <path d={d} fill="none" stroke={color} strokeWidth={grosor} strokeLinecap="round" opacity={opacidadLinea} />
         {puntos.map((t, i) => {
           const y = alto * t;
           const x = 55 + Math.sin(t * ondas * Math.PI) * 26;
@@ -47,7 +55,7 @@ export default function Enredadera({ lado = "left", color = "#2fb673", alto = 48
               rx="10"
               ry="5.5"
               fill={color}
-              opacity="0.6"
+              opacity={opacidadHoja}
               transform={`rotate(${rot} ${x} ${y})`}
             />
           );

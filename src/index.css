@@ -135,6 +135,17 @@ section{padding:64px 0;position:relative;}
 @media (max-width:1300px){
   .enredadera{display:none;}
 }
+/* En el login del panel el formulario es angosto (320px) y queda centrado
+   con harto verde libre a los lados, así que ahí sí hay espacio de sobra
+   para las lianas aunque la ventana no sea tan ancha como en el resto del
+   sitio (donde el límite de 1300px de arriba evita que se encimen con el
+   contenido). Se muestran más completas (menos recortadas que el -62px de
+   siempre) sin llegar a tocar el formulario ni en ventanas angostas. */
+@media (min-width:560px){
+  .admin-login .enredadera{display:block;}
+}
+.admin-login .enredadera.left{left:-35px;}
+.admin-login .enredadera.right{right:-35px;}
 .section-title{font-size:1.9rem;margin:0 0 8px;color:var(--verde-selva);}
 .section-sub{color:var(--texto-suave);margin:0 0 36px;max-width:680px;}
 
