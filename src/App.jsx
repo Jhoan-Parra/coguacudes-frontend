@@ -40,7 +40,14 @@ export default function App() {
     if (!hash.startsWith("#evento-")) return;
     const el = document.getElementById(hash.slice(1));
     if (!el) return;
-    requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "start" }));
+    requestAnimationFrame(() => {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Igual que con la clave secreta del panel: una vez que ya cumplió su
+      // función (llevarnos hasta el evento), se borra de la barra de
+      // direcciones para que no quede un "#evento-6" pegado ahí para
+      // siempre — por ejemplo, al darle clic al logo para volver al inicio.
+      window.history.replaceState({}, "", window.location.pathname + window.location.search);
+    });
   }, [cargando, eventos]);
 
   // Una foto representativa (al azar) de cada uno de los eventos más
