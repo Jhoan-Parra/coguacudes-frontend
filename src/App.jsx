@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getEntidad, getEventos, mediaUrl } from "./api";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
@@ -25,9 +25,23 @@ export default function App() {
       .finally(() => setCargando(false));
   }, []);
 
-  const fotosHero = eventos
-    .flatMap((ev) => ev.fotos.slice(0, 2).map((f) => ({ url: mediaUrl(f.url), titulo: ev.titulo, fecha: ev.fecha })))
-    .slice(0, 6);
+  // Una foto representativa (al azar) de cada uno de los eventos más
+  // recientes con fotos, para que el carrusel de arriba se vaya actualizando
+  // solo a medida que se suban eventos nuevos, sin tener que elegir las fotos
+  // a mano. useMemo evita que se vuelva a sortear en cada render (por ejemplo
+  // al abrir o cerrar el lightbox), para que las fotos del carrusel no
+  // cambien de golpe mientras alguien lo está mirando.
+  const fotosHero = useMemo(
+    () =>
+      eventos
+        .filter((ev) => ev.fotos.length > 0)
+        .slice(0, 10)
+        .map((ev) => {
+          const foto = ev.fotos[Math.floor(Math.random() * ev.fotos.length)];
+          return { url: mediaUrl(foto.url), titulo: ev.titulo, fecha: ev.fecha };
+        }),
+    [eventos],
+  );
 
   if (cargando) {
     return <div className="estado">Cargando información de COGUACUDES...</div>;
