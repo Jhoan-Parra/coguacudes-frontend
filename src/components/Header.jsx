@@ -1,5 +1,6 @@
 import { useState } from "react";
 import logo from "../assets/logo-coguacudes.jpg";
+import { irA } from "../scrollTo";
 
 const LINKS = [
   { href: "#inicio", label: "Inicio" },
@@ -15,7 +16,7 @@ export default function Header({ entidad }) {
   return (
     <header>
       <nav className="wrap">
-        <a className="logo" href="#inicio">
+        <a className="logo" href="#inicio" onClick={irA("inicio")}>
           <img src={logo} alt="COGUACUDES" className="logo-img" />
           <span className="logo-text">
             <strong>{entidad?.siglas || "COGUACUDES"}</strong>
@@ -26,7 +27,15 @@ export default function Header({ entidad }) {
         <ul className={open ? "open" : ""}>
           {LINKS.map((l) => (
             <li key={l.href}>
-              <a href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
+              <a
+                href={l.href}
+                onClick={(e) => {
+                  setOpen(false);
+                  irA(l.href.slice(1))(e);
+                }}
+              >
+                {l.label}
+              </a>
             </li>
           ))}
         </ul>

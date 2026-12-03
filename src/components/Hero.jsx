@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import fotoFondo from "../assets/foto-fondo.jpg";
+import { irA } from "../scrollTo";
 
 export default function Hero({ fotos = [] }) {
   const slides = [{ url: fotoFondo, titulo: null, fecha: null }, ...fotos];
@@ -67,8 +68,8 @@ export default function Hero({ fotos = [] }) {
           discapacidad, adultos mayores y población vulnerable.
         </p>
         <div className="hero-ctas">
-          <a className="btn btn-primary" href="#actividades">Ver actividades</a>
-          <a className="btn btn-outline" href="#contacto">Contáctanos</a>
+          <a className="btn btn-primary" href="#actividades" onClick={irA("actividades")}>Ver actividades</a>
+          <a className="btn btn-outline" href="#contacto" onClick={irA("contacto")}>Contáctanos</a>
         </div>
       </div>
 
