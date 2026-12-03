@@ -60,7 +60,17 @@ export default function Hero({ fotos = [] }) {
       <div className="hero-overlay" />
 
       <div className="hero-inner">
-        <div className="eyebrow">San José del Guaviare · Colombia</div>
+        <div className="eyebrow">
+          <a
+            className="eyebrow-link"
+            href="https://www.google.com/maps/search/?api=1&query=San+Jos%C3%A9+del+Guaviare%2C+Guaviare%2C+Colombia"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            San José del Guaviare
+          </a>{" "}
+          · Colombia
+        </div>
         <h1>Somos Guardianes de la Amazonía</h1>
         <p>
           La Corporación Guaviare Cultura Deporte y Sociedad (COGUACUDES) promueve la inclusión, el arte, la
