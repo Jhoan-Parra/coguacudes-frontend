@@ -293,6 +293,10 @@ section{padding:64px 0;position:relative;}
 .form-note{font-size:.82rem;color:var(--texto-suave);margin-top:10px;}
 .form-note.ok{color:var(--verde-selva);font-weight:700;}
 .form-note.err{color:#b3261e;font-weight:700;}
+/* Fuera de pantalla en vez de display:none/visibility:hidden, que algunos
+   bots de spam detectan y evitan llenar. */
+.campo-trampa{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;}
+.aviso-datos{font-size:.76rem;color:var(--texto-suave);margin-top:14px;line-height:1.4;}
 
 footer{padding:26px 0;text-align:center;font-size:.85rem;color:var(--texto-suave);}
 

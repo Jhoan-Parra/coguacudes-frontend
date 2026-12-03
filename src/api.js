@@ -23,12 +23,15 @@ export async function getEventos() {
   return res.json();
 }
 
-export async function enviarMensaje({ nombre, correo, mensaje }) {
+export async function enviarMensaje({ nombre, correo, mensaje, pagina_web }) {
   const res = await fetch(`${API_URL}/api/publico/contacto`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ nombre, correo, mensaje }),
+    body: JSON.stringify({ nombre, correo, mensaje, pagina_web }),
   });
+  if (res.status === 429) {
+    throw new Error("Ya enviaste varios mensajes seguidos. Espera un momento e intenta de nuevo.");
+  }
   if (!res.ok) throw new Error("No se pudo enviar el mensaje");
   return res.json();
 }

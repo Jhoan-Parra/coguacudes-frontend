@@ -62,8 +62,9 @@ function IconoLinkedIn() {
 }
 
 export default function Contacto({ entidad }) {
-  const [form, setForm] = useState({ nombre: "", correo: "", mensaje: "" });
+  const [form, setForm] = useState({ nombre: "", correo: "", mensaje: "", pagina_web: "" });
   const [estado, setEstado] = useState(null); // null | "enviando" | "ok" | "error"
+  const [errorMsg, setErrorMsg] = useState(null);
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -73,8 +74,9 @@ export default function Contacto({ entidad }) {
     try {
       await enviarMensaje(form);
       setEstado("ok");
-      setForm({ nombre: "", correo: "", mensaje: "" });
+      setForm({ nombre: "", correo: "", mensaje: "", pagina_web: "" });
     } catch (err) {
+      setErrorMsg(err.message);
       setEstado("error");
     }
   };
@@ -148,13 +150,37 @@ export default function Contacto({ entidad }) {
           <input id="cf-email" type="email" name="correo" value={form.correo} onChange={onChange} required />
           <label htmlFor="cf-message">Mensaje</label>
           <textarea id="cf-message" name="mensaje" value={form.mensaje} onChange={onChange} required />
+
+          {/* Campo trampa para bots: para una persona queda fuera de la
+              pantalla y el lector de pantalla lo ignora, pero muchos bots
+              de spam llenan automáticamente cualquier campo que se vea
+              como "sitio web". Si llega con algo escrito, el backend
+              descarta el mensaje sin guardarlo. */}
+          <div className="campo-trampa" aria-hidden="true">
+            <label htmlFor="cf-web">Sitio web</label>
+            <input
+              id="cf-web"
+              name="pagina_web"
+              value={form.pagina_web}
+              onChange={onChange}
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
+
           <button className="btn btn-primary" type="submit" disabled={estado === "enviando"}>
             {estado === "enviando" ? "Enviando..." : "Enviar mensaje"}
           </button>
           {estado === "ok" && <p className="form-note ok">¡Mensaje enviado! Te responderemos pronto.</p>}
           {estado === "error" && (
-            <p className="form-note err">No se pudo enviar el mensaje. Intenta de nuevo o escríbenos por correo.</p>
+            <p className="form-note err">
+              {errorMsg || "No se pudo enviar el mensaje. Intenta de nuevo o escríbenos por correo."}
+            </p>
           )}
+          <p className="aviso-datos">
+            Tus datos (nombre, correo y mensaje) se usan únicamente para responder tu mensaje, conforme a la Ley
+            1581 de 2012 de protección de datos personales. No se comparten con terceros ni se usan para otro fin.
+          </p>
         </form>
       </div>
     </section>
